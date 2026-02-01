@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Just for You ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    /* RESET */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      background: black;
+    }
+
+    /* TERMINAL SCREEN */
+    #terminal {
+      height: 100vh;
+      background: black;
+      color: #00ff88;
+      font-family: monospace;
+      padding: 20px;
+      font-size: 1.1rem;
+    }
+
+    #terminal-text {
+      white-space: pre-line;
+    }
+    #photo {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: black;
+}
+
+
+  #cute {
+  height: 100vh;
+  background: url("her.jpg") center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+}
+.overlay {
+  background: rgba(0, 0, 0, 0.45);
+  padding: 30px 40px;
+  border-radius: 20px;
+  text-align: center;
+  color: white;
+  backdrop-filter: blur(6px);
+}
+
+.overlay h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.overlay p {
+  font-size: 1.2rem;
+}
+
+
+    #cute h1 {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    #cute p {
+      font-size: 1.2rem;
+      max-width: 500px;
+    }
+
+    /* HIDDEN */
+    .hidden {
+      display: none;
+    }
+
+    /* HEART ANIMATION */
+    .heart {
+      position: absolute;
+      color: red;
+      font-size: 20px;
+      animation: floatUp 2s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-100px);
+      }
+    }
+
+    .cutie-box {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: rgba(255, 105, 180, 0.8);
+      color: white;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-family: "Poppins", sans-serif;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 105, 180, 0.4);
+      z-index: 1000;
+    }
+
+    .cutie-box:hover {
+      background: rgba(255, 105, 180, 1);
+      transform: scale(1.05);
+    }
+
+    .dark-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 2000;
+    }
+
+    .dark-container.hidden {
+      display: none;
+    }
+
+    .message-box {
+      background: rgba(0, 0, 0, 0.95);
+      color: white;
+      padding: 40px 50px;
+      border-radius: 15px;
+      text-align: center;
+      font-family: "Poppins", sans-serif;
+      border: 2px solid rgba(255, 105, 180, 0.5);
+      max-width: 700px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .message-box h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .message-box p {
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="cutie-box hidden">click here cutie</div>
+
+  <div class="dark-container hidden">
+    <div class="message-box">
+      <h2>💌 A Message For You 💌</h2>
+      <p>i was born for this day, the birds behind those clouds would've stopped to have a view when i made u that call.<br><br>
+
+That day, my ears finally opened to listen the voice of the person i must have loved the very last birth, would love in this very birth and keep falling in trap of universe to love u in my next births.<br><br>
+
+The day u came to my life, idc whatever the day u started loving me, i started loving u, but all that happened cuz of the miracle exactly happened an year ago.<br><br>
+
+I believe in the power of universe to let me have the most beautiful soul i've across with in my life, i might make my eyes wet if i start telling what this day means to me.<br><br>
+
+<strong>2 Feb will always be my Favourite Day<br>
+YOU'VE COMPLETED ME<br>
+I Love You, Nitu Chaudhary</strong></p>
+    </div>
+  </div>
+
+  <!-- TERMINAL -->
+  <div id="terminal">
+    <div id="terminal-text"></div>
+  </div>
+<div id="cute" class="hidden">
+</div>
+
+
+  <script>
+    const lines = [
+      "> Initializing connection...",
+      "> Scanning environment...",
+      "> Nitu Chaudhary detected ❤️",
+      "> Authenticating emotions...",
+      "> Logic failed.",
+      "> Love detected.",
+      "> Access granted ✅"
+    ];
+
+    const terminalText = document.getElementById("terminal-text");
+    const terminal = document.getElementById("terminal");
+    const cute = document.getElementById("cute");
+    const cutieBox = document.querySelector(".cutie-box");
+    const darkContainer = document.querySelector(".dark-container");
+
+    let index = 0;
+
+    function typeLine() {
+      if (index < lines.length) {
+        terminalText.textContent += lines[index] + "\n";
+        index++;
+        setTimeout(typeLine, 1500);
+      } else {
+        setTimeout(() => {
+          terminal.classList.add("hidden");
+          cute.classList.remove("hidden");
+          cutieBox.classList.remove("hidden");
+        }, 1000);
+      }
+    }
+
+    typeLine();
+
+    /* CUTIE BOX CLICK HANDLER */
+    cutieBox.addEventListener("click", () => {
+      darkContainer.classList.remove("hidden");
+    });
+
+    /* CLOSE DARK CONTAINER ON CLICK */
+    darkContainer.addEventListener("click", () => {
+      darkContainer.classList.add("hidden");
+    });
+
+    /* HEART CREATION FUNCTION */
+    function createHeart(x, y) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "❤️";
+      heart.style.left = x + "px";
+      heart.style.top = y + "px";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 2000);
+    }
+
+    /* DESKTOP */
+    document.addEventListener("mousemove", (e) => {
+      if (!cute.classList.contains("hidden")) {
+        createHeart(e.clientX, e.clientY);
+      }
+    });
+
+    /* MOBILE */
+    document.addEventListener("touchmove", (e) => {
+      if (!cute.classList.contains("hidden")) {
+        const touch = e.touches[0];
+        createHeart(touch.clientX, touch.clientY);
+      }
+    });
+  </script>
+
+</body>
+</html>
